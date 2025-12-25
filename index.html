@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 4</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00695c, #00897b); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00695c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00695c; }
+        #submit-btn { width: 100%; padding: 15px; background: #00695c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00695c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #00695c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 4</h1>
+        <p>Animal Kingdom & Reproduction - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #00695c;">Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which organism exhibits 'Regeneration' as a method of reproduction? | ఏ జీవి పునరుత్పత్తి (Regeneration) ద్వారా ప్రత్యుత్పత్తి జరుపుకుంటుంది?", options: ["Amoeba | అమీబా", "Hydra | హైడ్రా", "Planaria | ప్లానేరియా", "Yeast | ఈస్ట్"], correct: 2 },
+        { q: "2. External fertilization is commonly seen in: | బాహ్య ఫలదీకరణం సాధారణంగా వేటిలో కనిపిస్తుంది?", options: ["Birds | పక్షులు", "Mammals | క్షీరదాలు", "Frogs and Fish | కప్పలు మరియు చేపలు", "Reptiles | సరిసృపాలు"], correct: 2 },
+        { q: "3. The primary male reproductive organ is: | పురుష ప్రత్యుత్పత్తి వ్యవస్థలో ప్రాథమిక అవయవం ఏది?", options: ["Penis", "Testes | ముష్కాలు", "Prostate gland", "Sperm duct"], correct: 1 },
+        { q: "4. Where does fertilization occur in the female reproductive system? | స్త్రీ ప్రత్యుత్పత్తి వ్యవస్థలో ఫలదీకరణం ఎక్కడ జరుగుతుంది?", options: ["Ovary | అండాశయం", "Uterus | గర్భాశయం", "Fallopian tube | ఫాలోపియన్ నాళం", "Vagina"], correct: 2 },
+        { q: "5. 'Blue whale' belongs to which class of animals? | 'నీలి తిమింగలం' ఏ తరగతికి చెందిన జంతువు?", options: ["Pisces | చేపలు", "Amphibia | ఉభయచరాలు", "Mammalia | క్షీరదాలు", "Reptilia | సరిసృపాలు"], correct: 2 },
+        { q: "6. Which animal is known as a 'True cold-blooded' animal? | ఏ జంతువును 'శీతల రక్త జంతువు' అని పిలుస్తారు?", options: ["Lion", "Parrot", "Snake | పాము", "Whale"], correct: 2 },
+        { q: "7. The transformation of a larva into an adult through drastic changes is called: | లార్వా ప్రౌఢజీవిగా మారే ప్రక్రియను ఏమంటారు?", options: ["Fission", "Metamorphosis | రూపవిక్రియా", "Budding", "Fragmentation"], correct: 1 },
+        { q: "8. Binary fission is common in: | ద్విధా విచ్ఛిత్తి సాధారణంగా వేటిలో జరుగుతుంది?", options: ["Amoeba | అమీబా", "Hydra", "Earthworm", "Starfish"], correct: 0 },
+        { q: "9. How many chambers are there in a Human heart? | మానవ హృదయంలో ఎన్ని గదులు ఉంటాయి?", options: ["2", "3", "4", "1"], correct: 2 },
+        { q: "10. Which animal belongs to Phylum 'Arthropoda'? | 'ఆర్త్రోపోడా' వర్గానికి చెందిన జంతువు ఏది?", options: ["Snail | నత్త", "Earthworm", "Cockroach | బొద్దింక", "Starfish"], correct: 2 },
+        { q: "11. The site of implantation of the embryo is: | పిండం గర్భాశయ గోడకు అతుక్కునే ప్రదేశం:", options: ["Ovary", "Uterus | గర్భాశయం", "Oviduct", "Cervix"], correct: 1 },
+        { q: "12. In Amoeba, reproduction takes place by: | అమీబాలో ప్రత్యుత్పత్తి దేని ద్వారా జరుగుతుంది?", options: ["Budding", "Binary fission | ద్విధా విచ్ఛిత్తి", "Spore formation", "Sexual reproduction"], correct: 1 },
+        { q: "13. Oviparous animals are those which: | అండోత్పాదకాలు (Oviparous) అనగా ఏమిటి?", options: ["Give birth to young ones | పిల్లలను కంటాయి", "Lay eggs | గుడ్లు పెడతాయి", "Both", "None"], correct: 1 },
+        { q: "14. Asexual reproduction in Hydra occurs through: | హైడ్రాలో అలైంగిక ప్రత్యుత్పత్తి దేని ద్వారా జరుగుతుంది?", options: ["Binary fission", "Budding | కోరకీభవనం", "Fragmentation", "Multiple fission"], correct: 1 },
+        { q: "15. Which animal is a 'Hermaphrodite'? | ఉభయలింగ జీవి (Hermaphrodite) ఏది?", options: ["Cockroach", "Earthworm | వానపాము", "Human", "Frog"], correct: 1 },
+        { q: "16. The respiratory organ in Fish is: | చేపలలో శ్వాసావయవం ఏది?", options: ["Lungs", "Skin", "Gills | మొప్పలు", "Trachea"], correct: 2 },
+        { q: "17. Crocodile heart has how many chambers? | మొసలి హృదయంలో ఎన్ని గదులు ఉంటాయి?", options: ["2", "3", "4 (Incomplete 4 or near 4) | 4", "1"], correct: 2 },
+        { q: "18. Which Phylum includes animals with 'Porous bodies'? | శరీరం నిండా రంధ్రాలు ఉండే జీవులు ఏ వర్గానికి చెందినవి?", options: ["Coelenterata", "Porifera | పోరిఫెరా", "Mollusca", "Annelida"], correct: 1 },
+        { q: "19. Octopus belongs to which group? | ఆక్టోపస్ ఏ వర్గానికి చెందినది?", options: ["Arthropoda", "Mollusca | మొలస్కా", "Echinodermata", "Chordata"], correct: 1 },
+        { q: "20. Kangaroo is an example of: | కంగారూ దేనికి ఉదాహరణ?", options: ["Oviparous", "Marsupials | సంచి కలిగిన క్షీరదాలు", "Monotremes", "Reptiles"], correct: 1 },
+        { q: "21. Female gamete in humans is called: | మానవునిలో స్త్రీ ప్రత్యుత్పత్తి కణం ఏది?", options: ["Sperm", "Ovum | అండం", "Zygote", "Embryo"], correct: 1 },
+        { q: "22. The production of exact copies of a cell or an organism is: | ఒక జీవి యొక్క నకలును తయారు చేయడాన్ని ఏమంటారు?", options: ["Cloning | క్లోనింగ్", "Metamorphosis", "Fission", "Fertilization"], correct: 0 },
+        { q: "23. Which bird can fly backwards? | వెనక్కి కూడా ఎగరగల పక్షి ఏది?", options: ["Parrot", "Hummingbird | హమ్మింగ్ బర్డ్", "Crow", "Eagle"], correct: 1 },
+        { q: "24. Bat is a: | గబ్బిలం ఒక:", options: ["Bird | పక్షి", "Mammal | క్షీరదం", "Reptile", "Amphibian"], correct: 1 },
+        { q: "25. The process of fusion of sperm and ovum is: | శుక్రకణం మరియు అండం కలిసే ప్రక్రియ:", options: ["Reproduction", "Fertilization | ఫలదీకరణం", "Implantation", "Ovulation"], correct: 1 },
+        { q: "26. Which of the following is a flightless bird? | ఎగరలేని పక్షి ఏది?", options: ["Pigeon", "Ostrich | నిప్పుకోడి", "Duck", "Sparrow"], correct: 1 },
+        { q: "27. Scorpions and Spiders belong to: | తేళ్లు మరియు సాలెపురుగులు ఏ వర్గానికి చెందినవి?", options: ["Insecta", "Arachnida (Arthropoda) | అరాక్నిడా", "Crustacea", "Mollusca"], correct: 1 },
+        { q: "28. Water vascular system is found in: | జల ప్రసరణ వ్యవస్థ వేటిలో కనిపిస్తుంది?", options: ["Fish", "Starfish (Echinodermata) | నక్షత్ర చేప", "Earthworm", "Snake"], correct: 1 },
+        { q: "29. Parthenogenesis is seen in: | అనిషేక జననం (Parthenogenesis) వేటిలో కనిపిస్తుంది?", options: ["Humans", "Honey bees | తేనెటీగలు", "Frogs", "Cats"], correct: 1 },
+        { q: "30. The protective membrane surrounding the developing embryo is: | అభివృద్ధి చెందుతున్న పిండం చుట్టూ ఉండే రక్షణ త్వచం:", options: ["Amnion | ఉల్బము", "Chorion", "Yolk sac", "Allantois"], correct: 0 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
